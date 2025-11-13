@@ -6,7 +6,7 @@ and **S3** for static assets. Designed to be **exam‑relevant (SAA‑C03)** and
 
 ---
 
-## 🧩 Architecture (high level)
+## Architecture (high level)
 
 ```
 Internet → ALB (public subnets, 2 AZ)
@@ -25,7 +25,7 @@ Internet → ALB (public subnets, 2 AZ)
 
 ---
 
-## ✅ What’s included
+## What’s included
 
 - `scripts/user_data_al2.sh` — Amazon Linux 2 bootstrap (Apache)
 - `scripts/user_data_al2023.sh` — Amazon Linux 2023 bootstrap (Apache via dnf)
@@ -39,7 +39,7 @@ Internet → ALB (public subnets, 2 AZ)
 
 ---
 
-## 🚀 Quick start (manual console flow)
+## Quick start (manual console flow)
 
 1. **VPC** (or reuse): `10.0.0.0/16`, DNS hostnames/support = **enabled**.
 2. **Subnets**: public‑a/b; private‑a/b (2 AZ minimum).
@@ -56,7 +56,7 @@ Internet → ALB (public subnets, 2 AZ)
 
 ---
 
-## 🔒 IAM and endpoints (SSM)
+## TAM and endpoints (SSM)
 
 To connect via **Session Manager** (no SSH, no public IP):
 - EC2 role policy: `AmazonSSMManagedInstanceCore`
@@ -64,7 +64,7 @@ To connect via **Session Manager** (no SSH, no public IP):
 
 ---
 
-## 🧠 SAA‑C03 trigger notes
+## SAA‑C03 trigger notes
 
 - **Public vs Private**: IGW only on **public RT**, NAT only on **private RT**.
 - **ALB internet‑facing**: requires **≥2 public subnets in different AZs**.
@@ -74,7 +74,7 @@ To connect via **Session Manager** (no SSH, no public IP):
 
 ---
 
-## 🧰 Deploy via CloudFormation (starter)
+## Deploy via CloudFormation (starter)
 
 Parameters let you plug existing VPC/subnets/SGs. The template provisions:
 - Launch Template (with UserData)
@@ -87,7 +87,7 @@ See `iac/cloudformation/webapp-alb-asg.yaml`.
 
 ---
 
-## 🇹🇷 Türkçe Özet
+## Türkçe Özet
 
 **Amaç**: ALB (public) + ASG (private) ile **auto‑healing**, RDS ve S3 entegrasyonu ile gerçek dünya mimarisi.  
 **Kritikler**: Public RT → IGW, Private RT → NAT; App‑SG **yalnızca ALB‑SG’den** trafik alır; Health check **ELB** olmalı.  
